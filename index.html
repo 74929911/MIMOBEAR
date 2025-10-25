@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>MIMOBEAR — Osos Antiestrés</title>
+    <meta name="description"
+        content="MIMOBEAR - Osos antiestrés con luz y corazón palpitante. Tienda elegante, carrito avanzado y demostraciones." />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ========== VARIABLES ========== */
+        :root {
+            --bg: #fffaf6;
+            --card: #fff7f2;
+            --muted: #7a6b63;
+            --text: #2b2b2b;
+            --accent: #d78b6a;
+            /* warm brown */
+            --accent-2: #f4c9b6;
+            /* light peach */
+            --shadow: 0 8px 30px rgba(43, 43, 43, 0.08);
+            --radius: 14px;
+        }
+
+        [data-theme="dark"] {
+            --bg: #0f1113;
+            --card: #161718;
+            --muted: #9aa0a6;
+            --text: #e6e6e6;
+            --accent: #ffb69c;
+            --accent-2: #5a3f36;
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            font-family: "Poppins", "Montserrat", system-ui, -apple-system, Segoe UI, Roboto;
+            background: linear-gradient(180deg, var(--bg), #fff7f9 70%);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.5;
+            transition: background 0.35s ease, color 0.35s ease;
+        }
+
+        /* ===== NAVBAR ===== */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1200;
+            backdrop-filter: blur(6px);
+            background: rgba(255, 255, 255, 0.7);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        [data-theme="dark"] header {
+            background: rgba(16, 16, 16, 0.7);
+        }
+
+        .nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 20px;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text)
+        }
+
+        .logo {
+            width: 54px;
+            height: 54px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent-2), var(--accent));
+            display: grid;
+            place-items: center;
+            color: white;
+            font-weight: 700;
+            font-size: 18px;
+            box-shadow: var(--shadow);
+        }
+
+        .brand h1 {
+            font-size: 18px;
+            margin: 0;
+            letter-spacing: 0.4px
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 18px;
+            margin: 0;
+            padding: 0;
+            align-items: center
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 8px 10px;
+            border-radius: 10px
+        }
+
+        nav a:hover {
+            background: var(--card);
+            color: var(--accent)
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            align-items: center
+        }
+
+        .icon-btn {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 10px
+        }
+
+        .icon-btn:hover {
+            background: rgba(0, 0, 0, 0.03)
+        }
+
+        /* ===== HERO (big cover) ===== */
+        .hero {
+            width: 100%;
+            height: 82vh;
+            min-height: 520px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: url('adorable-ilustracion-de-oso-en-estilo-de-arte-digital.jpg');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            color: white;
+            text-align: left;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            /* background: linear-gradient(180deg, rgba(14, 10, 8, 0.45), rgba(14, 10, 8, 0.25)); */
+        }
+
+        .hero-inner {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px;
+            display: flex;
+            gap: 28px;
+            align-items: center;
+            justify-content: space-between
+        }
+
+        .hero-left {
+            flex: 1;
+            max-width: 680px
+        }
+
+        .kicker {
+            display: inline-block;
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            font-weight: 600;
+            margin-bottom: 12px
+        }
+
+        .hero-left h2 {
+            font-size: 44px;
+            line-height: 1;
+            margin: 6px 0 12px;
+            font-weight: 700;
+            text-shadow: 0 6px 28px rgba(0, 0, 0, 0.35)
+        }
+
+        .hero-left p {
+            color: rgba(255, 255, 255, 0.92);
+            font-size: 16px;
+            max-width: 520px;
+            margin-bottom: 18px
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 16px 40px rgba(215, 139, 106, 0.14);
+            transition: transform .12s ease;
+        }
+
+        .btn-ghost {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 10px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            background-color: white;
+        }
+
+        .hero-meta {
+            margin-top: 14px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 13px
+        }
+
+        .hero-right {
+            width: 420px;
+            flex: 0 0 420px;
+            display: flex;
+            justify-content: center
+        }
+
+        .hero-card {
+            width: 420px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.9));
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: var(--shadow);
+            color: var(--text);
+            display: flex;
+            gap: 14px;
+            align-items: center;
+        }
+
+        .hero-img {
+            width: 140px;
+            height: 140px;
+            border-radius: 12px;
+            overflow: hidden;
+            flex-shrink: 0
+        }
+
+        .hero-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .hero-info h3 {
+            margin: 0 0 6px;
+            font-size: 18px
+        }
+
+        .hero-info p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        /* ===== WHY CHOOSE US ===== */
+        .why {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 34px 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 26px;
+            align-items: center;
+        }
+
+        .why-left {
+            padding: 20px
+        }
+
+        .why h2 {
+            margin: 0 0 10px;
+            color: var(--text)
+        }
+
+        .features {
+            display: flex;
+            gap: 14px;
+            margin-top: 14px;
+            flex-wrap: wrap
+        }
+
+        .feature {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 12px 14px;
+            box-shadow: var(--shadow);
+            flex: 1;
+            min-width: 150px
+        }
+
+        .feature h4 {
+            margin: 0 0 6px;
+            color: var(--accent)
+        }
+
+        .why-right {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px
+        }
+
+        /* ===== PRODUCTS ===== */
+        .products {
+            max-width: 1200px;
+            margin: 18px auto;
+            padding: 26px 20px
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px
+        }
+
+        .section-title h2 {
+            margin: 0
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px
+        }
+
+        .product {
+            background: var(--card);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            transition: transform .2s ease;
+        }
+
+        .product:hover {
+            transform: translateY(-6px)
+        }
+
+        .product-media {
+            height: 220px;
+            background: #f6f2ef;
+            display: grid;
+            place-items: center
+        }
+
+        .product-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .product-body {
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1
+        }
+
+        .price {
+            color: var(--accent);
+            font-weight: 800
+        }
+
+        .prod-actions {
+            margin-top: auto;
+            display: flex;
+            gap: 10px
+        }
+
+        .btn-add {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700
+        }
+
+        /* ===== VIDEO DEMO ===== */
+        .video-section {
+            max-width: 1200px;
+            margin: 24px auto;
+            padding: 28px 20px;
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            justify-content: center
+        }
+
+        .video-card {
+            flex: 1;
+            background: var(--card);
+            border-radius: 12px;
+            padding: 12px;
+            box-shadow: var(--shadow);
+            text-align: center
+        }
+
+        .video-card iframe {
+            width: 100%;
+            height: 360px;
+            border-radius: 10px;
+            border: 0
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 26px 20px
+        }
+
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px
+        }
+
+        .test {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: var(--shadow);
+            text-align: center
+        }
+
+        .test img {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 10px
+        }
+
+        .test p {
+            font-style: italic;
+            color: var(--muted)
+        }
+
+        .test h4 {
+            margin-top: 10px;
+            color: var(--accent)
+        }
+
+        /* ===== WHO WE ARE / CONTACT ===== */
+        .info-grid {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 26px 20px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px
+        }
+
+        .about-card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: var(--shadow)
+        }
+
+        .contact-card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: var(--shadow)
+        }
+
+        .contact-card p {
+            margin: 8px 0;
+            color: var(--muted)
+        }
+
+        /* ===== PAYMENTS & FOOTER ===== */
+        .payments {
+            max-width: 1200px;
+            margin: 22px auto;
+            padding: 18px 20px;
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap
+        }
+
+        .payments img {
+            height: 36px;
+            filter: brightness(0.95);
+            opacity: 0.95;
+            margin: 8px
+        }
+
+        footer {
+            padding: 22px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        /* ===== CART SIDEBAR ===== */
+        .cart {
+            position: fixed;
+            right: 20px;
+            top: 84px;
+            width: 420px;
+            max-width: 94%;
+            height: 72vh;
+            background: linear-gradient(180deg, var(--card), #fff);
+            border-radius: 14px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.18);
+            transform: translateX(120%);
+            opacity: 0;
+            transition: transform .36s cubic-bezier(.2, .9, .25, 1), opacity .24s;
+            z-index: 1500;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .cart.open {
+            transform: translateX(0);
+            opacity: 1
+        }
+
+        .cart-head {
+            padding: 14px 16px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .cart-body {
+            padding: 12px 16px;
+            overflow: auto;
+            flex: 1
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 10px;
+            padding: 12px 0;
+            border-bottom: 1px dashed rgba(0, 0, 0, 0.04)
+        }
+
+        .cart-thumb {
+            width: 72px;
+            height: 72px;
+            border-radius: 10px;
+            overflow: hidden
+        }
+
+        .cart-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .cart-info h4 {
+            margin: 0 0 6px;
+            font-size: 15px
+        }
+
+        .cart-controls {
+            display: flex;
+            gap: 8px;
+            align-items: center
+        }
+
+        .qty {
+            display: flex;
+            gap: 8px;
+            align-items: center
+        }
+
+        .qty input {
+            width: 52px;
+            padding: 6px 8px;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            text-align: center
+        }
+
+        .cart-foot {
+            padding: 14px 16px;
+            border-top: 1px solid rgba(0, 0, 0, 0.04);
+            display: flex;
+            flex-direction: column;
+            gap: 10px
+        }
+
+        .checkout {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 800;
+            cursor: pointer
+        }
+
+        .clear-cart {
+            background: transparent;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media(max-width:1024px) {
+            .hero-inner {
+                flex-direction: column;
+                gap: 20px;
+                align-items: center;
+                text-align: center
+            }
+
+            .hero-left h2 {
+                font-size: 36px
+            }
+
+            .hero-right {
+                width: 90%
+            }
+
+            .why {
+                grid-template-columns: 1fr
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media(max-width:600px) {
+            nav ul {
+                display: none
+            }
+
+            .hero {
+                height: 72vh
+            }
+
+            .hero-left h2 {
+                font-size: 28px
+            }
+
+            .product-media {
+                height: 180px
+            }
+
+            .cart {
+                right: 10px;
+                width: 94%
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="nav" role="navigation" aria-label="Main nav">
+            <a class="brand" href="#">
+                <div class="logo"
+                    style="background-image: url('LOGO.jpeg'); background-position: center;background-size: contain; ">
+                </div>
+                <div>
+                    <h1>MIMOBEAR</h1>
+                    <div style="font-size:12px;color:var(--muted)">Osos antiestrés • Hecho con cariño</div>
+                </div>
+            </a>
+
+            <nav aria-label="Secciones">
+                <ul id="menu">
+                    <li><a href="#productos">Productos</a></li>
+                    <li><a href="#why">Por qué elegirnos</a></li>
+                    <li><a href="#video">Video</a></li>
+                    <li><a href="#testimonios">Opiniones</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <div class="actions">
+                <button class="icon-btn" id="themeToggle" title="Cambiar tema">🌙</button>
+                <button class="icon-btn" id="openCartBtn" title="Abrir carrito">
+                    🛒 <span id="cartCount" style="font-weight:800;margin-left:6px">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-inner">
+                <div class="hero-left">
+                    <div class="kicker">Colección exclusiva</div>
+                    <h2>Osos que abrazan, calman y brillan</h2>
+                    <p>En MIMOBEAR diseñamos peluches con corazón luminoso y ritmo que acompañan tus momentos de calma.
+                        Materiales premium, diseño seguro y envío a todo el país.</p>
+                    <div class="hero-cta">
+                        <button class="btn-primary"
+                            onclick="document.getElementById('productos').scrollIntoView({behavior:'smooth'})">Ver
+                            colección</button>
+                        <button class="btn-ghost"
+                            onclick="document.getElementById('video').scrollIntoView({behavior:'smooth'})">Ver
+                            video</button>
+                    </div>
+                    <div class="hero-meta">Envíos en 48–72h · Garantía 30 días · Pago seguro</div>
+                </div>
+
+                <aside class="hero-right" aria-hidden="true">
+                    <div class="hero-card">
+                        <div class="hero-img"><img src="oso_2.jpg" alt="Oso destacado"></div>
+                        <div class="hero-info">
+                            <h3>Oso Lumière</h3>
+                            <p>Brilla con luz cálida y palpita al abrazarlo. Perfecto para dormir y regalar.</p>
+                            <div style="margin-top:10px"><strong class="price">S/99.90</strong></div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- WHY -->
+        <section id="why" class="why" aria-labelledby="why-title">
+            <div class="why-left">
+                <h2 id="why-title">Por qué elegir MIMOBEAR</h2>
+                <p style="color:var(--muted); max-width:560px">Combinamos diseño, tecnología segura y materiales suaves
+                    para crear un compañero emocional. Cada oso se prueba y empaqueta cuidadosamente.</p>
+                <div class="features">
+                    <div class="feature">
+                        <h4>Material Premium</h4>
+                        <div style="color:var(--muted)">Hipoalergénico y suave</div>
+                    </div>
+                    <div class="feature">
+                        <h4>Corazón Luminoso</h4>
+                        <div style="color:var(--muted)">Luz cálida y pulsátil</div>
+                    </div>
+                    <div class="feature">
+                        <h4>Diseño Seguro</h4>
+                        <div style="color:var(--muted)">Sin piezas pequeñas expuestas</div>
+                    </div>
+                </div>
+            </div>
+            <div class="why-right">
+                <img src="niño.jpg" style="width:100%; border-radius:10px; height:100%; object-fit:cover" alt="">
+                <img src="adulto.jpg" style="width:100%; border-radius:10px; height:100%; object-fit:cover" alt="">
+                <img src="abuelos.webp" style="width:100%; border-radius:10px; height:100%; object-fit:cover" alt="">
+            </div>
+        </section>
+
+        <!-- PRODUCTS -->
+        <section id="productos" class="products" aria-labelledby="products-title">
+            <div class="section-title">
+                <h2 id="products-title">Nuestra colección</h2>
+                <div style="color:var(--muted)">Elige tu compañero</div>
+            </div>
+            <div class="product-grid" id="productGrid">
+                <!-- productos generados vía JS -->
+            </div>
+        </section>
+
+        <!-- VIDEO -->
+        <section id="video" class="video-section" aria-labelledby="video-title">
+            <div class="video-card" aria-hidden="false">
+                <h2 id="video-title" style="color:var(--text); margin-bottom:12px">Video demostrativo</h2>
+                <!-- reemplaza el src por tu video si quieres (YouTube o Vimeo embed) -->
+                <iframe id="demoVideo" src="Download.mp4" title="Video demostrativo MIMOBEAR"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS -->
+        <section id="testimonios" class="testimonials" aria-labelledby="test-title">
+            <div class="section-title">
+                <h2 id="test-title">Opiniones de clientes</h2>
+                <div style="color:var(--muted)">Historias reales de cariño</div>
+            </div>
+
+            <div class="test-grid">
+                <div class="test">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="María">
+                    <p>“Mi hija duerme con su MIMOBEAR cada noche. La luz suave la calma y el diseño es precioso.”</p>
+                    <h4>María R.</h4>
+                </div>
+                <div class="test">
+                    <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Carlos">
+                    <p>“Calidad excelente y envío rápido. Recomendado para regalos que importan.”</p>
+                    <h4>Carlos M.</h4>
+                </div>
+                <div class="test">
+                    <img src="https://randomuser.me/api/portraits/women/55.jpg" alt="Lucía">
+                    <p>“Se siente durable y el efecto de latido realmente relaja. Un abrazo electrónico perfecto.”</p>
+                    <h4>Lucía T.</h4>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT / CONTACT -->
+        <section class="info-grid" id="contacto" aria-labelledby="contact-title">
+            <div class="about-card">
+                <h3>Quiénes somos</h3>
+                <p style="color:var(--muted)">MIMOBEAR nació para ofrecer un apoyo emocional simple: un peluche que
+                    combina ternura y tecnología segura. Productos hechos a mano por artesanos locales con materiales
+                    certificados.</p>
+                <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap">
+                    <div style="background:var(--card); padding:8px 10px; border-radius:8px; box-shadow:var(--shadow)">
+                        <strong>Origen:</strong> Perú</div>
+                    <div style="background:var(--card); padding:8px 10px; border-radius:8px; box-shadow:var(--shadow)">
+                        <strong>Garantía:</strong> 30 días</div>
+                    <div style="background:var(--card); padding:8px 10px; border-radius:8px; box-shadow:var(--shadow)">
+                        <strong>Material:</strong> Hipoalergénico</div>
+                </div>
+            </div>
+
+            <aside class="contact-card">
+                <h3 id="contact-title">Contacto & Direcciones</h3>
+                <p class="muted">📍 Av. Los Ositos 123, Lima, Perú</p>
+                <p class="muted">📞 WhatsApp: +51 900 000 000</p>
+                <p class="muted">✉️ pedidos@mimobear.pe</p>
+                <div style="margin-top:12px">
+                    <a href="https://wa.me/51900000000" target="_blank" style="text-decoration:none">
+                        <button class="btn-primary" style="background:var(--accent)">Contactar por WhatsApp</button>
+                    </a>
+                </div>
+            </aside>
+        </section>
+
+        <!-- PAYMENTS -->
+        <section class="payments" aria-label="Métodos de pago">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Visa_Logo.png" alt="Visa">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Mastercard-logo.png" alt="Mastercard">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/3/30/PayPal_Logo.png" alt="PayPal">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Yape_logo.png" alt="Yape">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/3/34/Plin_logo.png" alt="Plin"
+                onerror="this.style.opacity=0.6">
+        </section>
+
+        <footer>
+            © <span id="year"></span> MIMOBEAR — Osos antiestrés. Todos los derechos reservados.
+        </footer>
+    </main>
+
+    <!-- CART SIDEBAR -->
+    <aside class="cart" id="cartSidebar" aria-hidden="true">
+        <div class="cart-head">
+            <strong>Tu carrito</strong>
+            <div style="display:flex;gap:8px;align-items:center">
+                <span id="cartItemsCount" style="color:var(--muted)">0 items</span>
+                <button class="icon-btn" id="closeCart">✕</button>
+            </div>
+        </div>
+        <div class="cart-body" id="cartBody">
+            <div id="cartEmpty" style="text-align:center;color:var(--muted);padding:24px">Tu carrito está vacío 🧸</div>
+        </div>
+        <div class="cart-foot">
+            <div style="display:flex;justify-content:space-between; font-weight:800">Total <div>S/<span
+                        id="cartTotal">0.00</span></div>
+            </div>
+            <div style="display:flex;gap:8px">
+                <button class="checkout" id="checkoutBtn">Finalizar compra</button>
+                <button class="clear-cart" id="clearCart">Vaciar</button>
+            </div>
+            <div style="font-size:12px; color:var(--muted)">Demo frontend — integrar pasarela en backend</div>
+        </div>
+    </aside>
+
+    <script>
+        // ====== Data (productos) ======
+        const PRODUCTS = [
+            { id: 'mimo-lumiere', title: 'Oso Lumière', price: 99.90, img: 'oso_1.jpg' },
+            { id: 'mimo-deluxe', title: 'Oso Deluxe', price: 129.90, img: 'oso_3.jpg' },
+            { id: 'mimo-mini', title: 'Mini Oso LED', price: 69.90, img: 'oso_4.webp' },
+            { id: 'mimo-aurora', title: 'Oso Aurora', price: 89.90, img: 'oso_5.webp' },
+            { id: 'mimo-harmony', title: 'Oso Harmony', price: 79.90, img: 'oso_6.jfif' },
+            { id: 'mimo-classic', title: 'Oso Classic', price: 59.90, img: 'oso_2.jpg' }
+        ];
+
+        // ====== Render products ======
+        const productGrid = document.getElementById('productGrid');
+        function renderProducts() {
+            productGrid.innerHTML = '';
+            PRODUCTS.forEach(p => {
+                const el = document.createElement('article');
+                el.className = 'product';
+                el.innerHTML = `
+          <div class="product-media"><img src="${p.img}" alt="${p.title}"></div>
+          <div class="product-body">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div style="font-weight:700">${p.title}</div>
+              <div class="price">S/${p.price.toFixed(2)}</div>
+            </div>
+            <div style="color:var(--muted);font-size:13px;margin-top:8px">Textura suave · Luz cálida · Material hipoalergénico</div>
+            <div class="prod-actions">
+              <button class="btn-add" data-id="${p.id}">Comprar ahora</button>
+              <button class="btn-ghost" style="background:transparent;border:1px solid rgba(0,0,0,0.06);padding:8px;border-radius:10px" data-id="${p.id}">Más detalles</button>
+            </div>
+          </div>
+        `;
+                productGrid.appendChild(el);
+            });
+
+            // attach listeners
+            document.querySelectorAll('.btn-add').forEach(btn => {
+                btn.addEventListener('click', e => {
+                    const id = btn.dataset.id;
+                    addToCart(id, 1);
+                    openCart();
+                });
+            });
+        }
+
+        // ====== Cart logic (advanced) ======
+        let cart = JSON.parse(localStorage.getItem('mimobear_cart') || '[]');
+        const cartSidebar = document.getElementById('cartSidebar');
+        const openCartBtn = document.getElementById('openCartBtn') || document.getElementById('openCartBtn');
+        const cartBody = document.getElementById('cartBody');
+        const cartTotalEl = document.getElementById('cartTotal');
+        const cartCount = document.getElementById('cartCount');
+        const cartItemsCount = document.getElementById('cartItemsCount');
+        const clearCartBtn = document.getElementById('clearCart');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+        const openCartButton = document.getElementById('openCartBtn') || document.querySelector('#openCartBtn');
+
+        function saveCart() { localStorage.setItem('mimobear_cart', JSON.stringify(cart)); renderCart(); }
+
+        function addToCart(productId, qty = 1) {
+            const prod = PRODUCTS.find(p => p.id === productId);
+            if (!prod) return;
+            const found = cart.find(i => i.id === productId);
+            if (found) { found.qty = Math.min(99, found.qty + qty); }
+            else cart.push({ id: prod.id, title: prod.title, price: prod.price, img: prod.img, qty: qty });
+            saveCart();
+            toast(`${prod.title} agregado al carrito`);
+        }
+
+        function removeFromCart(id) { cart = cart.filter(i => i.id !== id); saveCart(); }
+
+        function updateQty(id, newQty) {
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+            item.qty = Math.max(0, Math.min(99, Number(newQty) || 0));
+            if (item.qty === 0) removeFromCart(id);
+            saveCart();
+        }
+
+        function calculateTotal() { return cart.reduce((s, i) => s + i.price * i.qty, 0); }
+
+        function renderCart() {
+            // counters
+            const totalItems = cart.reduce((s, i) => s + i.qty, 0);
+            cartCount.textContent = totalItems;
+            cartItemsCount.textContent = `${totalItems} item${totalItems !== 1 ? 's' : ''}`;
+
+            // body
+            cartBody.innerHTML = '';
+            if (cart.length === 0) {
+                document.getElementById('cartEmpty').style.display = 'block';
+            } else {
+                document.getElementById('cartEmpty').style.display = 'none';
+                cart.forEach(item => {
+                    const row = document.createElement('div'); row.className = 'cart-item';
+                    row.innerHTML = `
+            <div class="cart-thumb"><img src="${item.img}" alt="${item.title}"></div>
+            <div style="flex:1">
+              <div class="cart-info"><h4>${item.title}</h4></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+                <div style="color:var(--muted)">S/${item.price.toFixed(2)} c/u</div>
+                <div class="cart-controls">
+                  <div class="qty">
+                    <button class="icon-btn small" data-action="dec" data-id="${item.id}">−</button>
+                    <input type="number" min="0" value="${item.qty}" data-id="${item.id}" aria-label="Cantidad ${item.title}">
+                    <button class="icon-btn small" data-action="inc" data-id="${item.id}">+</button>
+                  </div>
+                  <button class="icon-btn" data-action="remove" data-id="${item.id}" title="Eliminar">🗑️</button>
+                </div>
+              </div>
+            </div>
+          `;
+                    cartBody.appendChild(row);
+                });
+
+                // listeners
+                cartBody.querySelectorAll('[data-action]').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const id = e.currentTarget.dataset.id;
+                        const action = e.currentTarget.dataset.action;
+                        if (action === 'inc') updateQty(id, cart.find(i => i.id === id).qty + 1);
+                        if (action === 'dec') updateQty(id, cart.find(i => i.id === id).qty - 1);
+                        if (action === 'remove') removeFromCart(id);
+                    });
+                });
+                cartBody.querySelectorAll('input[type="number"]').forEach(input => {
+                    input.addEventListener('change', (e) => {
+                        const id = e.currentTarget.dataset.id;
+                        let val = Number(e.currentTarget.value);
+                        if (isNaN(val) || val < 0) val = 0;
+                        updateQty(id, val);
+                    });
+                });
+            }
+            cartTotalEl.textContent = calculateTotal().toFixed(2);
+        }
+
+        function openCart() { document.getElementById('cartSidebar').classList.add('open'); document.getElementById('cartSidebar').setAttribute('aria-hidden', 'false'); renderCart(); }
+        function closeCart() { document.getElementById('cartSidebar').classList.remove('open'); document.getElementById('cartSidebar').setAttribute('aria-hidden', 'true'); }
+
+        // events
+        document.getElementById('openCartBtn').addEventListener('click', openCart);
+        document.getElementById('closeCart').addEventListener('click', closeCart);
+        clearCartBtn.addEventListener('click', () => { if (confirm('Vaciar carrito?')) { cart = []; saveCart(); } });
+        checkoutBtn.addEventListener('click', () => {
+            if (cart.length === 0) { alert('El carrito está vacío.'); return; }
+            const total = calculateTotal().toFixed(2);
+            if (confirm(`Total: S/${total}\n\nSimular pago ahora? (demo frontend)`)) {
+                cart = []; saveCart(); closeCart(); alert('Pago simulado. Gracias por tu compra!');
+            }
+        });
+
+        // toast
+        function toast(msg) {
+            const t = document.createElement('div');
+            t.textContent = msg;
+            t.style.position = 'fixed'; t.style.left = '50%'; t.style.transform = 'translateX(-50%)';
+            t.style.bottom = '28px'; t.style.background = 'var(--text)'; t.style.color = 'white'; t.style.padding = '10px 16px';
+            t.style.borderRadius = '999px'; t.style.zIndex = 9999; t.style.opacity = '0.98';
+            document.body.appendChild(t);
+            setTimeout(() => t.style.opacity = '0', 2200); setTimeout(() => t.remove(), 2600);
+        }
+
+        // init products/cart
+        renderProducts();
+        renderCart();
+
+        // small UX: close cart clicking outside
+        window.addEventListener('click', (e) => {
+            const sidebar = document.getElementById('cartSidebar');
+            if (!sidebar.classList.contains('open')) return;
+            if (e.target.closest('.cart') || e.target.closest('#openCartBtn')) return;
+            closeCart();
+        });
+
+        // ====== THEME (dark/light) ======
+        const themeToggle = document.getElementById('themeToggle');
+        const savedTheme = localStorage.getItem('mimobear_theme') || 'light';
+        if (savedTheme === 'dark') { document.documentElement.setAttribute('data-theme', 'dark'); themeToggle.textContent = '☀️'; }
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            if (isDark) { document.documentElement.removeAttribute('data-theme'); localStorage.setItem('mimobear_theme', 'light'); themeToggle.textContent = '🌙'; }
+            else { document.documentElement.setAttribute('data-theme', 'dark'); localStorage.setItem('mimobear_theme', 'dark'); themeToggle.textContent = '☀️'; }
+        });
+
+        // year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Intersection animations (fade-up)
+        const anims = document.querySelectorAll('.product, .test, .why-left, .hero-left, .video-card, .about-card, .contact-card');
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(en => {
+                if (en.isIntersecting) en.target.style.transform = 'translateY(0)', en.target.style.opacity = '1';
+            });
+        }, { threshold: 0.12 });
+        anims.forEach(el => {
+            el.style.transform = 'translateY(20px)'; el.style.opacity = '0';
+            io.observe(el);
+        });
+
+        // load cart from storage on DOMContentLoaded
+        document.addEventListener('DOMContentLoaded', () => {
+            cart = JSON.parse(localStorage.getItem('mimobear_cart') || '[]');
+            renderCart();
+        });
+    </script>
+</body>
+
+</html>
